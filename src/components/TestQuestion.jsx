@@ -1,22 +1,23 @@
 import React, { Component } from "react";
+import style from "../styles/components/testQuestion.module.scss"
 
 export default class TestQuestion extends Component {
     render() {
         return (
-            <div className="question">
-                <h2>
+            <div className={style.question+ " card"}>
+                <h2 className="card-header">
                     Question #{this.props.questionId}: {this.props.questionText}
                 </h2>
-                <ul>
+                <ul className="card-body">
                     {this.props.answers.map((a, i) => (
                         <li key={i}>
                             <input
                                 type="radio"
-                                id="answer1"
+                                id={"answer" + i}
                                 name="answer"
                                 value={a}
                             />
-                            <label htmlFor="answer1">{a}</label>
+                            <label htmlFor={"answer" + i}>{a}</label>
                         </li>
                     ))}
                 </ul>
