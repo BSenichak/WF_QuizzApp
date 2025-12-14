@@ -4,40 +4,33 @@
 @use "./base/typography.scss" as *;
 
 $theme-colors: (
-  "primary": $primary-100,
-  "secondary": $accent-100
-  );
-  @import "~bootstrap";
-
-
+    "primary": $primary-100,
+    "secondary": $accent-100,
+);
+@import "~bootstrap";
 
 #root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  font-family: $font;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: $font;
 }
 
 body {
-  background-color: $bg-100;
-
+    background-color: $bg-100;
 }
 
-
-
-
 footer {
-  background-color: black;
-  color: white;
-  text-align: center;
-  padding: 0.5rem;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 0.5rem;
 }
 
 main {
-  flex-grow: 1;
+    flex-grow: 1;
 }
 
 header img {
-  height: 3rem;
+    height: 3rem;
 }
-

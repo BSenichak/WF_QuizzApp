@@ -21,6 +21,10 @@ export default class TestQuestion extends Component {
                         </li>
                     ))}
                 </ul>
+                <div className={style.btns}>
+                    <button onClick={()=>this.props.next()}>Next</button>
+                    <button onClick={()=>this.props.prev()}>Previous</button>
+                </div>
             </div>
         );
     }
