@@ -14,6 +14,9 @@ export default class TestQuestion extends Component {
     componentDidMount() {
         this.interval = setInterval(() => {
             this.setState((prev) => ({ ...prev, time: prev.time - 1 }));
+            if(this.state.time <= 0){
+                this.props.stop(this.state.userAnswers)
+            }
         }, 1000);
     }
 
@@ -79,7 +82,7 @@ export default class TestQuestion extends Component {
                         Next
                     </button>
                 </div>
-                <button onClick={() => this.props.stop()}>Stop Quiz</button>
+                <button onClick={() => this.props.stop(this.state.userAnswers)}>Stop Quiz</button>
             </div>
         );
     }

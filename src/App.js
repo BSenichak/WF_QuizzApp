@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TestQuestion from "./components/TestQuestion";
 import StartQuiz from "./components/StartQuiz";
+import QuizResults from "./components/QuizResults";
 
 export default class App extends Component {
     constructor(props) {
@@ -10,13 +11,15 @@ export default class App extends Component {
         this.state = {
             isQuizStarted: false,
             questionNumber: 0,
-            // userAnswers: [] 
+            userAnswers: [],
+            showResults: false,
         };
         this.startQuiz = this.startQuiz.bind(this);
-        this.nextQuestion = this.nextQuestion.bind(this)
-        this.prevQuestion = this.prevQuestion.bind(this)
-        this.stopQuiz = this.stopQuiz.bind(this)
+        this.nextQuestion = this.nextQuestion.bind(this);
+        this.prevQuestion = this.prevQuestion.bind(this);
+        this.stopQuiz = this.stopQuiz.bind(this);
         // this.addAnswer = this.addAnswer.bind(this)
+        this.tryAgain = this.tryAgain.bind(this);
     }
 
     startQuiz() {
@@ -24,20 +27,28 @@ export default class App extends Component {
     }
 
     nextQuestion() {
-      if(this.state.questionNumber !== this.quiz1.questions.length - 1)
-      this.setState({questionNumber: this.state.questionNumber + 1})
+        if (this.state.questionNumber !== this.quiz1.questions.length - 1)
+            this.setState({ questionNumber: this.state.questionNumber + 1 });
     }
 
     prevQuestion() {
-      if(this.state.questionNumber > 0)
-      this.setState({questionNumber: this.state.questionNumber - 1})
+        if (this.state.questionNumber > 0)
+            this.setState({ questionNumber: this.state.questionNumber - 1 });
     }
 
-    stopQuiz(){
-        this.setState({isQuizStarted: false})
+    stopQuiz(answers) {
+        this.setState({ isQuizStarted: false });
+        this.setState({ userAnswers: answers });
+        this.setState({ showResults: true });
     }
 
-
+    tryAgain() {
+        this.setState({ showResults: false });
+        this.setState({ userAnswers: [] });
+        this.setState({ questionNumber: 0 });
+        this.setState({ isQuizStarted: false });
+        console.log("first");
+    }
 
     quiz1 = {
         quizName: "HTML test",
@@ -89,14 +100,32 @@ export default class App extends Component {
                 <main>
                     {this.state.isQuizStarted ? (
                         <TestQuestion
-                            questionId={this.quiz1.questions[this.state.questionNumber].questionId}
-                            questionText={this.quiz1.questions[this.state.questionNumber].questionText}
-                            answers={this.quiz1.questions[this.state.questionNumber].answers}
+                            questionId={
+                                this.quiz1.questions[this.state.questionNumber]
+                                    .questionId
+                            }
+                            questionText={
+                                this.quiz1.questions[this.state.questionNumber]
+                                    .questionText
+                            }
+                            answers={
+                                this.quiz1.questions[this.state.questionNumber]
+                                    .answers
+                            }
                             next={this.nextQuestion}
                             prev={this.prevQuestion}
                             stop={this.stopQuiz}
                             count={this.quiz1.questions.length}
                             time={this.quiz1.time}
+                        />
+                    ) : this.state.showResults ? (
+                        <QuizResults
+                            name={this.quiz1.quizName}
+                            result={this.state.userAnswers.length}
+                            count={this.quiz1.questions.length}
+                            tryAgain={this.tryAgain}
+                            info={this.quiz1}
+                            results={this.state.userAnswers}
                         />
                     ) : (
                         <StartQuiz
